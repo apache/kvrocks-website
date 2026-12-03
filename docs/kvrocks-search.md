@@ -121,6 +121,26 @@ The output format of this command is like:
    3) ...
 ```
 
+### FT.TAGVALS
+
+```
+FT.TAGVALS index field
+```
+
+Returns the distinct values indexed for a TAG field in the named index. The
+reply is an array in RESP2 and a set in RESP3. The order of the values is
+unspecified.
+
+If the index does not exist, Kvrocks returns an error. If the field does not
+exist, is not a TAG field, or has no indexed values, Kvrocks returns an empty
+collection.
+
+This example lists the indexed values of `category` in the `products` index.
+
+```
+FT.TAGVALS products category
+```
+
 ### FT.SEARCHSQL (extension)
 
 ```
