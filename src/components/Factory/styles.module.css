@@ -1,0 +1,37 @@
+.factory {
+  position: relative;
+}
+
+.factory > svg,
+.factory > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.control {
+  position: absolute;
+  right: 4%;
+  bottom: 2%;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--home-text);
+  background: var(--home-surface);
+  border: 1px solid var(--home-border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.control:hover {
+  color: var(--home-blue);
+  border-color: currentColor;
+}
+
+@media (pointer: coarse) {
+  .control {
+    width: 44px;
+    height: 44px;
+  }
+}

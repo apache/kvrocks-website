@@ -184,6 +184,8 @@
 
 .illustration {
   position: relative;
+  left: 8%;
+  width: 95%;
 }
 
 /* Fade the isometric grid out around the factory illustration. */
@@ -195,14 +197,6 @@
     repeating-linear-gradient(30deg, var(--home-grid), transparent 1.5px 52px),
     repeating-linear-gradient(-30deg, var(--home-grid), transparent 1.5px 52px);
   mask-image: radial-gradient(ellipse at 53% 53%, black 12%, transparent 70%);
-}
-
-.illustration img {
-  display: block;
-  position: relative;
-  left: 8%;
-  width: 95%;
-  height: auto;
 }
 
 @media (max-width: 1180px) {
@@ -270,13 +264,10 @@
   }
 
   .illustration {
-    max-width: 390px;
-    margin: 38px auto 0;
-  }
-
-  .illustration img {
     left: 3%;
     width: 100%;
+    max-width: 390px;
+    margin: 38px auto 0;
   }
 }
 

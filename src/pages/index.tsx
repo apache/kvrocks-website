@@ -3,6 +3,7 @@ import Link from '@docusaurus/Link';
 import {HtmlClassNameProvider} from '@docusaurus/theme-common';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import Layout from '@theme/Layout';
+import Factory from '@site/src/components/Factory';
 import HomepageFeatures from '@site/src/components/HomepageFeatures';
 import styles from './index.module.css';
 
@@ -40,12 +41,7 @@ function HomepageHeader() {
           </div>
         </div>
         <div className={styles.illustration}>
-          <img
-            src={require('@site/static/img/hero.png').default}
-            width={1157}
-            height={860}
-            alt=""
-          />
+          <Factory />
         </div>
       </div>
     </header>
