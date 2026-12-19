@@ -179,10 +179,10 @@ const config = {
           },
         ],
         logo: {
-            height: '128px',
-            alt: 'Apache logo',
-            src: 'img/asf_logo.svg',
-            href: 'https://www.apache.org/'
+          width: 175,
+          alt: 'Apache Software Foundation',
+          src: 'img/asf_logo.svg',
+          href: 'https://www.apache.org/',
         },
         copyright: `<div>
           <div><span>Copyright © ${new Date().getFullYear()} The Apache Software Foundation. Apache Kvrocks, Kvrocks, and its feather logo are trademarks of The Apache Software Foundation. Redis and its cube logo are registered trademarks of Redis Ltd.</span></div>
