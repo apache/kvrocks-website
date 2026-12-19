@@ -30,6 +30,12 @@
   text-wrap: pretty;
 }
 
+/* Leave room for wide tables between the two navigation columns. */
+.markdown table:has(th:nth-child(6)) {
+  --ifm-table-cell-padding: 0.65rem 0.625rem;
+  font-size: 0.875rem;
+}
+
 .main-wrapper :not(pre) > code {
   color: var(--ifm-heading-color);
   border-color: var(--ifm-color-emphasis-300);
