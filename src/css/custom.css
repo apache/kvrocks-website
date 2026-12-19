@@ -401,7 +401,6 @@ html[data-theme] {
 }
 
 .footer__logo {
-  height: 60px;
   margin: 0;
 }
 
@@ -440,9 +439,5 @@ html[data-theme] {
 
   .footer__title {
     margin-bottom: 6px;
-  }
-
-  .footer__logo {
-    height: 48px;
   }
 }
