@@ -1,32 +1,31 @@
 .imgWrapper {
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+    gap: 16px;
+    margin-block: 28px;
 }
 
-.imgBox{
-    width: 200px;
+.imgBox {
+    min-width: 0;
 }
 
 .link {
-    margin: 20px 10px;
     height: 100px;
-    padding:0 10px;
-    border: 1px solid #eaecef;
+    padding: 12px;
+    border: 1px solid var(--ifm-color-emphasis-300);
+    border-radius: 10px;
     display: flex;
     justify-content: center;
     align-items: center;
+    /* Transparent brand artwork needs a light surface in both themes. */
     background-color: #ffffff;
 }
 
-[data-theme='dark'] .link {
-    background-color: #ffffff;
-    border: 1px solid #3a3a3a;
+.link:hover {
+    border-color: var(--ifm-color-primary);
 }
 
 .imgWrapper img {
     max-height: 100%;
     max-width: 100%;
-    transition: opacity 0.5s;
 }

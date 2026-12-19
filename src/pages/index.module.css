@@ -1,93 +1,17 @@
 .home {
-  --home-width: min(86%, 1200px);
-  --home-surface: #fff;
-  --home-heading: #11203d;
-  --home-text: #455773;
-  --home-blue: #1f60db;
-  --home-border: #dfe7f1;
+  --home-width: var(--site-width);
+  --home-surface: var(--ifm-background-color);
+  --home-heading: var(--ifm-heading-color);
+  --home-text: var(--ifm-font-color-secondary);
+  --home-blue: var(--ifm-color-primary);
+  --home-border: var(--ifm-color-emphasis-300);
   --home-glow: #e6f1ff;
   --home-grid: rgb(81 142 229 / 18%);
 }
 
 .home[data-theme='dark'] {
-  --home-surface: #101824;
-  --home-heading: #f1f6ff;
-  --home-text: #bdcbe3;
-  --home-blue: #78adff;
-  --home-border: #28374e;
   --home-glow: #19345e;
   --home-grid: rgb(120 175 255 / 20%);
-}
-
-.home main {
-  background: var(--home-surface);
-}
-
-/* Keep the Docusaurus navbar aligned with the content on this page only. */
-.home :global(.navbar) {
-  --ifm-navbar-background-color: var(--home-surface);
-  --ifm-navbar-link-color: var(--home-heading);
-  --ifm-navbar-search-input-background-color: color-mix(in srgb, var(--home-surface), var(--home-border) 45%);
-  --ifm-navbar-search-input-placeholder-color: var(--home-text);
-  padding: 0;
-  border-bottom: 1px solid var(--home-border);
-  box-shadow: none;
-}
-
-.home[data-theme='dark'] :global(.navbar) {
-  --ifm-navbar-search-input-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23d7e4fa' stroke-width='2.5' fill='none'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M15.5 15.5L22 22'/%3E%3C/svg%3E");
-}
-
-.home :global(.navbar__inner),
-.heroInner {
-  width: var(--home-width);
-  margin-inline: auto;
-}
-
-.home :global(.navbar__logo) {
-  height: 34px;
-  margin-right: 10px;
-}
-
-.home :global(.navbar__brand) {
-  font-size: 1.0625rem;
-  letter-spacing: -0.025em;
-}
-
-.home :global(.navbar__link) {
-  font-size: 0.9375rem;
-}
-
-.home :global(.navbar__search-input) {
-  height: 34px;
-  border-radius: 8px;
-}
-
-.home :global(.navbar__search-input:focus) {
-  padding-right: 2rem;
-}
-
-@media (min-width: 577px) {
-  .home :global(.navbar__search-input) {
-    width: 172px;
-  }
-}
-
-@media (max-width: 576px) {
-  .home :global(.navbar__inner:has(.navbar__search-input:focus) .navbar__title) {
-    visibility: hidden;
-  }
-
-  .home :global(.navbar__search-input:focus) {
-    width: calc(100vw - 7.5rem);
-    font-size: 1rem;
-  }
-}
-
-@media (min-width: 997px) {
-  .home {
-    --ifm-navbar-height: 72px;
-  }
 }
 
 .hero {
@@ -98,6 +22,8 @@
 }
 
 .heroInner {
+  width: var(--home-width);
+  margin-inline: auto;
   display: grid;
   grid-template-columns: 51% 49%;
   align-items: center;
@@ -199,17 +125,6 @@
   mask-image: radial-gradient(ellipse at 53% 53%, black 12%, transparent 70%);
 }
 
-@media (max-width: 1180px) {
-  .home {
-    --home-width: 90%;
-  }
-
-  .home :global(.navbar__link) {
-    padding-inline: 8px;
-    font-size: 0.875rem;
-  }
-}
-
 @media (max-width: 996px) {
   .copy p {
     margin-top: 16px;
@@ -230,19 +145,6 @@
 @media (max-width: 740px) {
   .home {
     --home-width: min(100% - 44px, 510px);
-  }
-
-  .home :global(.navbar__inner) {
-    width: calc(100% - 32px);
-  }
-
-  .home :global(.navbar__logo) {
-    height: 30px;
-    margin-right: 7px;
-  }
-
-  .home :global(.navbar__brand) {
-    font-size: 1rem;
   }
 
   .hero {

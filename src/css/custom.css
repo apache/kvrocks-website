@@ -4,35 +4,68 @@
  * work well for content-centric websites.
  */
 
-/* You can override the default Infima variables here. */
+@import './content.css';
+
 :root {
-  --ifm-color-primary: #3071a9;
-  --ifm-color-primary-dark: #2b6698;
-  --ifm-color-primary-darker: #295f90;
-  --ifm-color-primary-darkest: #224e76;
-  --ifm-color-primary-light: #357cba;
-  --ifm-color-primary-lighter: #3782c2;
-  --ifm-color-primary-lightest: #4e93cd;
+  --site-width: min(86%, 1200px);
+  --site-selection: #e9f1ff;
+  --site-code-background: #f5f8fd;
+  --site-code-function: #a53424;
+  --ifm-background-color: #fff;
+  --ifm-heading-color: #11203d;
+  --ifm-font-color-base: #304360;
+  --ifm-font-color-secondary: #455773;
+  --ifm-color-primary: #1f60db;
+  --ifm-color-primary-dark: #1c56c5;
+  --ifm-color-primary-darker: #1a52ba;
+  --ifm-color-primary-darkest: #164399;
+  --ifm-color-primary-light: #3270e2;
+  --ifm-color-primary-lighter: #3d78e4;
+  --ifm-color-primary-lightest: #5e8fe9;
+  --ifm-color-emphasis-200: #f4f7fc;
+  --ifm-color-emphasis-300: #dfe7f1;
+  --ifm-color-emphasis-600: #5d7191;
   --ifm-code-font-size: 95%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-  --ifm-background-color: #ffffff;
-  --ifm-navbar-background-color: #ffffff;
 }
 
-/* Dark mode overrides */
-[data-theme='dark'] {
-  --ifm-color-primary: #4e93cd;
-  --ifm-color-primary-dark: #3585c6;
-  --ifm-color-primary-darker: #2f7ebd;
-  --ifm-color-primary-darkest: #27689c;
-  --ifm-color-primary-light: #67a1d4;
-  --ifm-color-primary-lighter: #74a9d8;
-  --ifm-color-primary-lightest: #99c0e2;
+html[data-theme='dark'] {
+  --site-selection: #1a3152;
+  --site-code-background: #152235;
+  --site-code-function: #ffa768;
+  --ifm-background-color: #101824;
+  --ifm-heading-color: #f1f6ff;
+  --ifm-font-color-base: #cbd8eb;
+  --ifm-font-color-secondary: #bdcbe3;
+  --ifm-color-primary: #78adff;
+  --ifm-color-primary-dark: #5296ff;
+  --ifm-color-primary-darker: #408bff;
+  --ifm-color-primary-darkest: #0869ff;
+  --ifm-color-primary-light: #9ec4ff;
+  --ifm-color-primary-lighter: #b0cfff;
+  --ifm-color-primary-lightest: #e8f1ff;
+  --ifm-color-emphasis-200: #172436;
+  --ifm-color-emphasis-300: #28374e;
+  --ifm-color-emphasis-600: #99adca;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
-  --ifm-background-color: #1e2125;
-  --ifm-navbar-background-color: #1e2125;
-  --ifm-heading-color: #ffffff;
-  --ifm-font-color-base: #e3e3e3;
+}
+
+html[data-theme] {
+  --ifm-background-surface-color: var(--ifm-background-color);
+  --ifm-color-emphasis-700: var(--ifm-font-color-secondary);
+  --ifm-color-emphasis-800: var(--ifm-font-color-base);
+  --ifm-code-background: var(--ifm-color-emphasis-200);
+  --ifm-hr-background-color: var(--ifm-color-emphasis-300);
+  --ifm-menu-color-background-hover: var(--ifm-color-emphasis-200);
+  --ifm-menu-color-background-active: var(--site-selection);
+  --ifm-toc-link-color: var(--ifm-font-color-secondary);
+  --ifm-table-head-background: var(--ifm-color-emphasis-200);
+  --ifm-table-head-color: var(--ifm-heading-color);
+  --ifm-table-stripe-background: var(--ifm-color-emphasis-200);
+  --ifm-table-cell-padding: 0.65rem 1rem;
+  --ifm-navbar-link-color: var(--ifm-heading-color);
+  --ifm-navbar-search-input-background-color: color-mix(in srgb, var(--ifm-background-color), var(--ifm-color-emphasis-300) 45%);
+  --ifm-navbar-search-input-placeholder-color: var(--ifm-font-color-secondary);
 }
 
 .docusaurus-highlight-code-line {
@@ -64,16 +97,28 @@
     no-repeat;
 }
 
-/* Navbar styling */
+/* Keep the brand, links and search field in place across page transitions. */
 .navbar {
-  box-shadow: 0 2px 5px 0 rgba(0,0,0,0.1);
-  transition: all 0.3s ease;
-  padding: 0.5rem 1rem;
+  --search-local-modal-background: var(--ifm-background-color);
+  --search-local-hit-background: var(--ifm-color-emphasis-200);
+  --search-local-hit-color: var(--ifm-font-color-base);
+  --search-local-hit-active-color: var(--ifm-background-color);
+  --search-local-muted-color: var(--ifm-font-color-secondary);
+  --search-local-hit-shadow: none;
+  padding: 0;
+  color: var(--ifm-color-content);
+  border-bottom: 1px solid var(--ifm-color-emphasis-300);
+  box-shadow: none;
+}
+
+.navbar__inner {
+  width: var(--site-width);
+  margin-inline: auto;
 }
 
 .navbar__logo {
-  height: 2.5rem;
-  margin-right: 0.5rem;
+  height: 34px;
+  margin-right: 10px;
   transition: transform 0.2s ease;
 }
 
@@ -82,31 +127,90 @@
 }
 
 .navbar__brand {
+  font-size: 1.0625rem;
   font-weight: 600;
+  letter-spacing: -0.025em;
 }
 
 .navbar__link {
+  font-size: 0.9375rem;
   font-weight: 500;
+}
+
+.navbar__link--active {
   position: relative;
-  transition: all 0.2s ease;
 }
 
-.navbar__link:hover {
-  color: var(--ifm-color-primary);
-}
-
-.navbar__link:after {
+.navbar__link--active::after {
   content: '';
   position: absolute;
-  width: 0;
+  inset-inline: var(--ifm-navbar-item-padding-horizontal);
+  bottom: calc(50% - var(--ifm-navbar-height) / 2 + 0.5px);
   height: 2px;
-  bottom: -4px;
-  left: 0;
-  transition: width 0.3s ease;
+  border-radius: 2px;
+  background: currentColor;
 }
 
-.navbar__link:hover:after {
-  width: 100%;
+[data-theme='dark'] .navbar {
+  --ifm-navbar-search-input-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='%23d7e4fa' stroke-width='2.5' fill='none'%3E%3Ccircle cx='10' cy='10' r='7.5'/%3E%3Cpath d='M15.5 15.5L22 22'/%3E%3C/svg%3E");
+}
+
+.navbar .navbar__search-input {
+  height: 34px;
+  border-radius: 8px;
+}
+
+.navbar .navbar__search-input:focus {
+  padding-right: 2rem;
+}
+
+@media (min-width: 577px) {
+  .navbar .navbar__search-input {
+    width: 172px;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar__inner:has(.navbar__search-input:focus) .navbar__title {
+    visibility: hidden;
+  }
+
+  .navbar .navbar__search-input:focus {
+    width: calc(100vw - 7.5rem);
+    font-size: 1rem;
+  }
+}
+
+@media (min-width: 997px) {
+  :root {
+    --ifm-navbar-height: 72px;
+  }
+}
+
+@media (max-width: 1180px) {
+  :root {
+    --site-width: 90%;
+  }
+
+  .navbar__link {
+    --ifm-navbar-item-padding-horizontal: 8px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 740px) {
+  .navbar__inner {
+    width: calc(100% - 32px);
+  }
+
+  .navbar__logo {
+    height: 30px;
+    margin-right: 7px;
+  }
+
+  .navbar__brand {
+    font-size: 1rem;
+  }
 }
 
 /* Dropdown menu styling */
@@ -132,35 +236,23 @@
 
 .dropdown__menu {
   min-width: 200px;
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-  border-radius: 6px;
-  padding: 0.5rem 0;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-[data-theme='dark'] .dropdown__menu {
-  background-color: #2a2e33;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  padding: 0.5rem;
+  background: var(--ifm-background-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
 }
 
 .dropdown__link {
-  padding: 0.75rem 1.25rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  position: relative;
   display: flex;
   align-items: center;
+  padding: 0.625rem 1rem;
+  font-weight: 500;
 }
 
-.dropdown__link:hover {
-  background-color: var(--ifm-color-primary-lightest);
-  color: var(--ifm-color-primary-darkest);
-}
-
-[data-theme='dark'] .dropdown__link:hover {
-  background-color: rgba(78, 147, 205, 0.15);
-  color: var(--ifm-color-primary-lightest);
+.dropdown__link:hover,
+.navbar-sidebar .navbar-sidebar__back {
+  color: var(--ifm-color-primary);
+  background: var(--site-selection);
 }
 
 /* Mobile navbar styling */
@@ -186,8 +278,6 @@
   }
   
   .navbar-sidebar__back {
-    background-color: var(--ifm-color-primary-lightest);
-    color: var(--ifm-color-primary-darkest);
     padding: 0.75rem 1.5rem;
     font-weight: 600;
     border-radius: 4px;
@@ -197,10 +287,6 @@
   .menu__link {
     border-radius: 4px;
     transition: all 0.2s ease;
-  }
-  
-  .menu__link:hover {
-    background-color: var(--ifm-color-primary-lightest);
   }
   
   /* Mobile dropdown styling */
@@ -227,9 +313,9 @@
 /* Footer */
 .footer {
   --ifm-footer-background-color: #f3f7fe;
-  --ifm-footer-title-color: #11203d;
-  --ifm-footer-link-color: #455773;
-  --ifm-footer-link-hover-color: #1f60db;
+  --ifm-footer-title-color: var(--ifm-heading-color);
+  --ifm-footer-link-color: var(--ifm-font-color-secondary);
+  --ifm-footer-link-hover-color: var(--ifm-color-primary);
   --ifm-footer-color: #596b86;
   --footer-rule: #d7e2f1;
   --footer-grid: rgb(81 142 229 / 15%);
@@ -240,9 +326,6 @@
 
 [data-theme='dark'] .footer {
   --ifm-footer-background-color: #0c1420;
-  --ifm-footer-title-color: #f1f6ff;
-  --ifm-footer-link-color: #bdcbe3;
-  --ifm-footer-link-hover-color: #78adff;
   --ifm-footer-color: #9cacc6;
   --footer-rule: #28374e;
   --footer-grid: rgb(120 175 255 / 15%);
