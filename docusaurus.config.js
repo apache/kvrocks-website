@@ -4,6 +4,22 @@
 const lightCodeTheme = require('prism-react-renderer/themes/github');
 const darkCodeTheme = require('prism-react-renderer/themes/dracula');
 
+// Keep Prism's language-specific highlighting and share the site's palette.
+function codeTheme(theme) {
+  return {
+    plain: {
+      color: 'var(--ifm-font-color-base)',
+      backgroundColor: 'var(--site-code-background)',
+    },
+    styles: [
+      ...theme.styles,
+      {types: ['function'], style: {color: 'var(--site-code-function)'}},
+      {types: ['number', 'operator'], style: {color: 'var(--ifm-color-primary)'}},
+      {types: ['comment'], style: {color: 'var(--ifm-color-emphasis-600)'}},
+    ],
+  };
+}
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'Apache Kvrocks™',
@@ -173,8 +189,8 @@ const config = {
         </div>`,
       },
       prism: {
-        theme: lightCodeTheme,
-        darkTheme: darkCodeTheme,
+        theme: codeTheme(lightCodeTheme),
+        darkTheme: codeTheme(darkCodeTheme),
         additionalLanguages: ['properties'],
       },
       zoom: {

@@ -1,0 +1,237 @@
+/* Shared article typography and code samples. */
+.main-wrapper article h1,
+.markdown h2,
+.markdown h3,
+.main-wrapper article header h2 {
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+
+.main-wrapper article h1 {
+  margin-bottom: 1.15rem;
+  font-size: clamp(2rem, 3.1vw, 2.625rem);
+  letter-spacing: -0.042em;
+}
+
+.markdown h2 {
+  margin: 2.15rem 0 1rem;
+  font-size: clamp(1.45rem, 2vw, 1.75rem);
+}
+
+.markdown h3 {
+  font-size: 1.25rem;
+}
+
+.main-wrapper .markdown {
+  line-height: 1.72;
+}
+
+.markdown p {
+  text-wrap: pretty;
+}
+
+/* Leave room for wide tables between the two navigation columns. */
+.markdown table:has(th:nth-child(6)) {
+  --ifm-table-cell-padding: 0.65rem 0.625rem;
+  font-size: 0.875rem;
+}
+
+.main-wrapper :not(pre) > code {
+  color: var(--ifm-heading-color);
+  border-color: var(--ifm-color-emphasis-300);
+  border-radius: 5px;
+  font-size: 0.89em;
+}
+
+.main-wrapper .theme-code-block {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.theme-code-block pre {
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+/* Article lists and side navigation. */
+.main-wrapper {
+  --ifm-toc-border-color: var(--ifm-color-emphasis-300);
+}
+
+.main-wrapper > .container:not(.container--fluid) {
+  max-width: 1232px;
+}
+
+.main-wrapper article header h2 {
+  font-size: clamp(1.65rem, 2.4vw, 2.125rem);
+  line-height: 1.25;
+}
+
+.main-wrapper article header h2 a {
+  color: var(--ifm-heading-color);
+}
+
+.main-wrapper aside.col nav a {
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.9375rem;
+}
+
+.main-wrapper article header h2 a:hover,
+.main-wrapper aside.col nav a:is(:hover, [aria-current='page']) {
+  color: var(--ifm-color-primary);
+}
+
+/* Keep room for both navigation columns without stretching long lines. */
+@media (min-width: 997px) {
+  .main-wrapper:has(.theme-doc-sidebar-container) {
+    --doc-sidebar-width: clamp(213px, 18vw, 242px);
+    width: min(100% - 32px, 1240px);
+    margin-inline: auto;
+  }
+
+  .theme-doc-sidebar-container .menu {
+    padding: 28px 12px 24px 8px;
+    scrollbar-gutter: auto;
+  }
+
+  .theme-doc-sidebar-container + main > .container {
+    margin-top: 14px;
+  }
+
+  .theme-doc-sidebar-container + main > .container > .row > .col:first-child {
+    padding-inline: clamp(24px, 2.35vw, 34px) clamp(20px, 2vw, 28px);
+  }
+
+  .row:has(> .col > .theme-doc-toc-desktop) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(185px, 16vw, 222px);
+  }
+
+  .row:has(> .col > .theme-doc-toc-desktop) > .col {
+    /* Docusaurus sets a 75% !important cap on the article column. */
+    min-width: 0;
+    max-width: none !important;
+    width: 100%;
+  }
+
+  .col:has(> .theme-doc-toc-desktop) {
+    padding-right: 2px;
+  }
+}
+
+.theme-doc-sidebar-menu {
+  font-size: 0.9375rem;
+}
+
+.theme-doc-sidebar-menu .menu__link {
+  padding: 9px 12px;
+  font-weight: 450;
+}
+
+.theme-doc-sidebar-menu .menu__link,
+.theme-doc-sidebar-menu .menu__list-item-collapsible {
+  border-radius: 8px;
+}
+
+.theme-doc-sidebar-menu .menu__link--active {
+  font-weight: 600;
+}
+
+.theme-doc-sidebar-menu .menu__link--sublist-caret::after,
+.theme-doc-sidebar-menu .menu__caret::before {
+  background-size: 1.45rem;
+  opacity: 0.78;
+}
+
+.theme-doc-sidebar-menu .menu__list {
+  margin-left: 13px;
+  padding-left: 4px;
+  border-left: 1px solid var(--ifm-toc-border-color);
+}
+
+.theme-doc-sidebar-menu .menu__list .menu__link {
+  font-size: 0.875rem;
+}
+
+.theme-doc-sidebar-container .menu__list-item:not(:first-child) {
+  margin-top: 2px;
+}
+
+.theme-doc-breadcrumbs .breadcrumbs__link {
+  padding: 3px 2px;
+  background: transparent;
+  color: var(--ifm-font-color-secondary);
+  font-size: 0.875rem;
+}
+
+.theme-doc-breadcrumbs .breadcrumbs__item:first-child .breadcrumbs__link {
+  padding-left: 0;
+}
+
+.theme-doc-breadcrumbs .breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--ifm-color-primary);
+  font-weight: 500;
+}
+
+.theme-doc-breadcrumbs .breadcrumbs__item:not(:last-child)::after {
+  margin: 0 10px 0 9px;
+  opacity: 0.6;
+}
+
+/* Table of contents */
+.theme-doc-toc-desktop {
+  margin-top: 6px;
+}
+
+.theme-doc-toc-desktop .table-of-contents {
+  padding-block: 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.theme-doc-toc-desktop .table-of-contents li {
+  margin-block: 10px;
+  margin-right: 0;
+}
+
+.theme-doc-toc-desktop .table-of-contents > li:first-child {
+  margin-top: 0;
+}
+
+.theme-doc-toc-desktop .table-of-contents ul li {
+  margin-left: 12px;
+}
+
+.table-of-contents__link--active {
+  color: var(--ifm-color-primary);
+  font-weight: 550;
+}
+
+.theme-doc-toc-desktop .table-of-contents > li > .table-of-contents__link--active {
+  position: relative;
+}
+
+.theme-doc-toc-desktop .table-of-contents > li > .table-of-contents__link--active::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: -2px;
+  width: 2px;
+  height: 1.55em;
+  background: currentColor;
+}
+
+.main-wrapper .theme-doc-toc-mobile {
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-heading-color);
+  border: 1px solid var(--ifm-toc-border-color);
+  border-radius: 8px;
+}
+
+@media (max-width: 740px) {
+  .markdown p {
+    line-height: 1.65;
+  }
+}
