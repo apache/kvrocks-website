@@ -100,6 +100,7 @@
 | SADD        | ✓                | v1.0.0        | Adds one or more members to a set.                                                                           |
 | SCARD       | ✓                | v1.0.0        | Returns the number of members in a set.                                                                      |
 | SDIFF       | ✓                | v1.0.0        | Returns the difference between sets.                                                                         |
+| SDIFFCARD   | ✓                | unstable      | Returns the cardinality (number of elements) in the difference between sets.                                 |
 | SDIFFSTORE  | ✓                | v1.0.0        | Stores the difference between sets in a destination set.                                                     |
 | SINTER      | ✓                | v1.0.0        | Returns the intersection of sets.                                                                            |
 | SINTERCARD  | ✓                | v2.5.0        | Returns the cardinality (number of elements) in the intersection of sets.                                    |
@@ -112,6 +113,7 @@
 | SRANDMEMBER | ✓                | v1.0.0        | Returns one or more random members from a set without removing them. (always first N members if not changed) |
 | SREM        | ✓                | v1.0.0        | Removes one or more members from a set.                                                                      |
 | SUNION      | ✓                | v1.0.0        | Returns the union of multiple sets.                                                                          |
+| SUNIONCARD  | ✓                | unstable      | Returns the cardinality (number of elements) in the union of sets.                                           |
 | SUNIONSTORE | ✓                | v1.0.0        | Computes the union of multiple sets and stores the result in a destination set.                              |
 | SSCAN       | ✓                | v1.0.0        | Incrementally iterates over members of a set.                                                                |
 
@@ -622,6 +624,7 @@ i.e. it will output nothing if the library is only in storage but not loaded.
 | TDIGEST.BYRANK      | ✓                | v2.15.0      | Estimates the value with each given rank in a t-digest sketch. |
 | TDIGEST.BYREVRANK   | ✓                | v2.15.0      | Estimates the value with each given reverse rank in a t-digest sketch. |
 | TDIGEST.TRIMMED_MEAN | ✓               | v2.16.0      | Estimates the mean value from a t-digest sketch excluding values outside the given cutoff quantiles. |
+| TDIGEST.CDF         | ✓                | v2.17.0      | Estimates the cumulative distribution function (CDF) of a t-digest sketch at one or more values. |
 
 ## TimeSeries commands
 
